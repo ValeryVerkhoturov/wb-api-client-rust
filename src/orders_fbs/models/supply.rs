@@ -93,7 +93,7 @@ pub struct Supply {
         skip_serializing_if = "Option::is_none"
     )]
     pub shipping_point_id: Option<Option<i64>>,
-    /// Способ доставки до пункта отгрузки:   - `selfShipping` — доставка силами продавца   - `transportCompany` — доставка через транспортную компанию
+    /// Способ доставки до пункта отгрузки:   - `selfShipping` — доставка силами продавца   - `transportCompany` — доставка через транспортную компанию. Для этого способа обязательно укажите ID ЭТрН — электронной транспортной накладной — в поле `waybillUuid`
     #[serde(
         rename = "shippingType",
         default,
@@ -101,7 +101,7 @@ pub struct Supply {
         skip_serializing_if = "Option::is_none"
     )]
     pub shipping_type: Option<Option<ShippingType>>,
-    /// ID ЭТрН — электронной транспортной накладной
+    /// ID ЭТрН — электронной транспортной накладной. Обязателен при `\"shippingType\":\"transportCompany\"`
     #[serde(
         rename = "waybillUuid",
         default,
@@ -167,7 +167,7 @@ impl Default for CrossBorderType {
         Self::Variant0
     }
 }
-/// Способ доставки до пункта отгрузки:   - `selfShipping` — доставка силами продавца   - `transportCompany` — доставка через транспортную компанию
+/// Способ доставки до пункта отгрузки:   - `selfShipping` — доставка силами продавца   - `transportCompany` — доставка через транспортную компанию. Для этого способа обязательно укажите ID ЭТрН — электронной транспортной накладной — в поле `waybillUuid`
 #[derive(Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize)]
 pub enum ShippingType {
     #[serde(rename = "selfShipping")]
