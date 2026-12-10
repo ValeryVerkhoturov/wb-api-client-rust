@@ -1237,7 +1237,7 @@ pub async fn get_v3_supplies_orders_reshipment(
 pub async fn get_v3_supplies_supply_id(
     configuration: &configuration::Configuration,
     supply_id: &str,
-) -> Result<models::Supply, Error<GetV3SuppliesSupplyIdError>> {
+) -> Result<models::GetV3SuppliesSupplyIdResponse200, Error<GetV3SuppliesSupplyIdError>> {
     let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;

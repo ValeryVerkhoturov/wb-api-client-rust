@@ -16,10 +16,16 @@ pub struct SupplyTrbx {
     /// ID грузоместа
     #[serde(rename = "id", skip_serializing_if = "Option::is_none")]
     pub id: Option<String>,
+    /// ID сборочных заданий грузоместа
+    #[serde(rename = "orders", skip_serializing_if = "Option::is_none")]
+    pub orders: Option<Vec<i64>>,
 }
 
 impl SupplyTrbx {
     pub fn new() -> SupplyTrbx {
-        SupplyTrbx { id: None }
+        SupplyTrbx {
+            id: None,
+            orders: None,
+        }
     }
 }

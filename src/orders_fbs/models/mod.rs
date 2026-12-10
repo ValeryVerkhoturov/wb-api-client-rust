@@ -42,6 +42,8 @@ pub mod get_v3_supplies_response200;
 pub use self::get_v3_supplies_response200::GetV3SuppliesResponse200;
 pub mod get_v3_supplies_supply_id_barcode_response200;
 pub use self::get_v3_supplies_supply_id_barcode_response200::GetV3SuppliesSupplyIdBarcodeResponse200;
+pub mod get_v3_supplies_supply_id_response200;
+pub use self::get_v3_supplies_supply_id_response200::GetV3SuppliesSupplyIdResponse200;
 pub mod get_v3_supplies_supply_id_trbx_response200;
 pub use self::get_v3_supplies_supply_id_trbx_response200::GetV3SuppliesSupplyIdTrbxResponse200;
 pub mod http409_supply_deliver_error;
