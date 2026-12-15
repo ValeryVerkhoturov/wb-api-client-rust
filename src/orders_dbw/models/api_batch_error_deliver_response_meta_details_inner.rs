@@ -1,7 +1,7 @@
 /*
  * Заказы DBW
  *
- * С помощью методов Заказы DBW (Деливери WB) вы можете: - получать информацию о [сборочных заданиях](https://dev.wildberries.ru/openapi/orders-dbw#tag/dbwAssemblyOrders), управлять статусами и отменять сборочные задания - получать, добавлять, редактировать и удалять [метаданные](https://dev.wildberries.ru/openapi/orders-dbw#tag/dbwLabelIdentifiers) сборочных заданий  Узнать, как использовать методы в бизнес-кейсах, можно в [инструкции](https://dev.wildberries.ru/knowledge-base/articles/019d49a4-036a-7721-98e8-bed5f1a4f72d/zakazy-dbw) по работе с **заказами DBW**
+ * С помощью методов Заказы DBW (Деливери WB) вы можете: - получать информацию о [сборочных заданиях](https://dev.wildberries.ru/openapi/orders-dbw#tag/dbwAssemblyOrders), управлять статусами и отменять сборочные задания - получать, добавлять, редактировать и удалять [идентификаторы маркировки](https://dev.wildberries.ru/openapi/orders-dbw#tag/dbwLabelIdentifiers) сборочных заданий  Узнать, как использовать методы в бизнес-кейсах, можно в [инструкции](https://dev.wildberries.ru/knowledge-base/articles/019d49a4-036a-7721-98e8-bed5f1a4f72d/zakazy-dbw) по работе с **заказами DBW**
  *
  * The version of the OpenAPI document: ordersdbw
  *
@@ -12,7 +12,7 @@ use crate::orders_dbw::models;
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
-pub struct ApiBatchErrorResponseMetaDetailsInner {
+pub struct ApiBatchErrorDeliverResponseMetaDetailsInner {
     /// Идентификатор маркировки
     #[serde(rename = "key", skip_serializing_if = "Option::is_none")]
     pub key: Option<String>,
@@ -29,9 +29,9 @@ pub struct ApiBatchErrorResponseMetaDetailsInner {
     pub decision: Option<String>,
 }
 
-impl ApiBatchErrorResponseMetaDetailsInner {
-    pub fn new() -> ApiBatchErrorResponseMetaDetailsInner {
-        ApiBatchErrorResponseMetaDetailsInner {
+impl ApiBatchErrorDeliverResponseMetaDetailsInner {
+    pub fn new() -> ApiBatchErrorDeliverResponseMetaDetailsInner {
+        ApiBatchErrorDeliverResponseMetaDetailsInner {
             key: None,
             value: None,
             decision: None,
