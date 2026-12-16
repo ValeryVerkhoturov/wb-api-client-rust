@@ -28,13 +28,13 @@ pub struct InventoryWbResponseItemsInner {
     /// [Страна отгрузки](https://dev.wildberries.ru/release-notes?id=605)
     #[serde(rename = "regionName", skip_serializing_if = "Option::is_none")]
     pub region_name: Option<String>,
-    /// Количество товара на складе, доступное клиентам для добавления в корзину
+    /// Количество товара на складе, доступное покупателям для добавления в корзину
     #[serde(rename = "quantity", skip_serializing_if = "Option::is_none")]
     pub quantity: Option<i64>,
-    /// В пути к клиенту
+    /// В пути к покупателю
     #[serde(rename = "inWayToClient", skip_serializing_if = "Option::is_none")]
     pub in_way_to_client: Option<i64>,
-    /// В пути от клиента
+    /// В пути от покупателя
     #[serde(rename = "inWayFromClient", skip_serializing_if = "Option::is_none")]
     pub in_way_from_client: Option<i64>,
 }

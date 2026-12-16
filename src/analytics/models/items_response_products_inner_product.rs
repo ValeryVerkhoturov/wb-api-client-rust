@@ -37,7 +37,7 @@ pub struct ItemsResponseProductsInnerProduct {
     /// Оценка карточки
     #[serde(rename = "productRating", skip_serializing_if = "Option::is_none")]
     pub product_rating: Option<f64>,
-    /// Оценка пользователей
+    /// Оценка покупателей
     #[serde(rename = "feedbackRating", skip_serializing_if = "Option::is_none")]
     pub feedback_rating: Option<f64>,
     #[serde(rename = "stocks", skip_serializing_if = "Option::is_none")]

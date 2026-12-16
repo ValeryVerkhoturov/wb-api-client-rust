@@ -796,6 +796,7 @@ pub async fn get_v1_item_returns(
     status: Option<&str>,
     limit: Option<i32>,
     offset: Option<i32>,
+    locale: Option<&str>,
 ) -> Result<models::ItemReturns200Response, Error<GetV1ItemReturnsError>> {
     let local_var_configuration = configuration;
 
@@ -821,6 +822,10 @@ pub async fn get_v1_item_returns(
     if let Some(ref local_var_str) = offset {
         local_var_req_builder =
             local_var_req_builder.query(&[("offset", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = locale {
+        local_var_req_builder =
+            local_var_req_builder.query(&[("locale", &local_var_str.to_string())]);
     }
     if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
         local_var_req_builder =

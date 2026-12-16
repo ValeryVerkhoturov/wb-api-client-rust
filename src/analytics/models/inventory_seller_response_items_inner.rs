@@ -28,7 +28,7 @@ pub struct InventorySellerResponseItemsInner {
     /// Регион отгрузки
     #[serde(rename = "regionName", skip_serializing_if = "Option::is_none")]
     pub region_name: Option<String>,
-    /// Количество товара на складе, доступное клиентам для добавления в корзину
+    /// Количество товара на складе, доступное покупателям для добавления в корзину
     #[serde(rename = "quantity", skip_serializing_if = "Option::is_none")]
     pub quantity: Option<i64>,
 }

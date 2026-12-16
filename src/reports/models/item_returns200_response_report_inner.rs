@@ -30,14 +30,6 @@ pub struct ItemReturns200ResponseReportInner {
     /// Адрес ПВЗ для выдачи возврата продавцу
     #[serde(rename = "dstOfficeAddress", skip_serializing_if = "Option::is_none")]
     pub dst_office_address: Option<String>,
-    /// Код маркировки [Честного знака](https://честныйзнак.рф/)
-    #[serde(
-        rename = "kiz",
-        default,
-        with = "::serde_with::rust::double_option",
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub kiz: Option<Option<String>>,
     /// ID ПВЗ для выдачи возврата продавцу
     #[serde(rename = "dstOfficeId", skip_serializing_if = "Option::is_none")]
     pub dst_office_id: Option<i64>,
@@ -49,6 +41,14 @@ pub struct ItemReturns200ResponseReportInner {
         skip_serializing_if = "Option::is_none"
     )]
     pub expired_dt: Option<Option<String>>,
+    /// Код маркировки [Честного знака](https://честныйзнак.рф/)
+    #[serde(
+        rename = "kiz",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub kiz: Option<Option<String>>,
     /// Артикул WB
     #[serde(rename = "nmId", skip_serializing_if = "Option::is_none")]
     pub nm_id: Option<i64>,
@@ -90,6 +90,12 @@ pub struct ItemReturns200ResponseReportInner {
     /// Размер
     #[serde(rename = "techSize", skip_serializing_if = "Option::is_none")]
     pub tech_size: Option<String>,
+    /// Способ возврата. Только для трансграничных возвратов
+    #[serde(rename = "repaymentMethod", skip_serializing_if = "Option::is_none")]
+    pub repayment_method: Option<String>,
+    /// Трек-номер. Только для трансграничных возвратов
+    #[serde(rename = "trackingNumber", skip_serializing_if = "Option::is_none")]
+    pub tracking_number: Option<String>,
 }
 
 impl ItemReturns200ResponseReportInner {
@@ -99,9 +105,9 @@ impl ItemReturns200ResponseReportInner {
             brand: None,
             completed_dt: None,
             dst_office_address: None,
-            kiz: None,
             dst_office_id: None,
             expired_dt: None,
+            kiz: None,
             nm_id: None,
             order_dt: None,
             order_id: None,
@@ -114,6 +120,8 @@ impl ItemReturns200ResponseReportInner {
             sticker_id: None,
             subject_name: None,
             tech_size: None,
+            repayment_method: None,
+            tracking_number: None,
         }
     }
 }

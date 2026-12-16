@@ -22,10 +22,10 @@ pub struct TableDispatchOfficeMetrics {
     pub stock_sum: Option<i64>,
     #[serde(rename = "saleRate", skip_serializing_if = "Option::is_none")]
     pub sale_rate: Option<Box<models::TableCommonMetricsSaleRate>>,
-    /// В пути к клиенту, шт.
+    /// В пути к покупателю, шт.
     #[serde(rename = "toClientCount", skip_serializing_if = "Option::is_none")]
     pub to_client_count: Option<i64>,
-    /// В пути от клиента, шт.
+    /// В пути от покупателя, шт.
     #[serde(rename = "fromClientCount", skip_serializing_if = "Option::is_none")]
     pub from_client_count: Option<i64>,
 }

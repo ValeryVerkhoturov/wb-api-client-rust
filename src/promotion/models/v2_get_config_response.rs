@@ -13,35 +13,43 @@ use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct V2GetConfigResponse {
+    /// Максимальная ставка для кампаний CPC в разменных единицах — 0,01 от базовой валюты [профиля продавца](https://cmp.wildberries.ru/campaigns/finances)
+    #[serde(rename = "cpcMaxBid", skip_serializing_if = "Option::is_none")]
+    pub cpc_max_bid: Option<i64>,
+    /// Шаг ставки в разменных единицах — 0,01 от базовой валюты [профиля продавца](https://cmp.wildberries.ru/campaigns/finances) для кампаний CPC
+    #[serde(rename = "cpcStep", skip_serializing_if = "Option::is_none")]
+    pub cpc_step: Option<i64>,
+    /// Максимальная ставка для кампаний CPM в разменных единицах — 0,01 от базовой валюты [профиля продавца](https://cmp.wildberries.ru/campaigns/finances)
+    #[serde(rename = "cpmMaxBid", skip_serializing_if = "Option::is_none")]
+    pub cpm_max_bid: Option<i64>,
+    /// Шаг ставки в разменных единицах — 0,01 от базовой валюты [профиля продавца](https://cmp.wildberries.ru/campaigns/finances) для CPM-кампаний
+    #[serde(rename = "cpmStep", skip_serializing_if = "Option::is_none")]
+    pub cpm_step: Option<i64>,
     /// Валюта [профиля продавца](https://cmp.wildberries.ru/campaigns/finances)
     #[serde(rename = "currency", skip_serializing_if = "Option::is_none")]
     pub currency: Option<String>,
     /// Код валюты [профиля продавца](https://cmp.wildberries.ru/campaigns/finances)
     #[serde(rename = "currencyCode", skip_serializing_if = "Option::is_none")]
     pub currency_code: Option<i64>,
-    /// Шаг ставки в разменных единицах — 0,01 от базовой валюты [профиля продавца](https://cmp.wildberries.ru/campaigns/finances) для CPM-кампаний
-    #[serde(rename = "cpmStep", skip_serializing_if = "Option::is_none")]
-    pub cpm_step: Option<i64>,
-    /// Шаг ставки в разменных единицах — 0,01 от базовой валюты [профиля продавца](https://cmp.wildberries.ru/campaigns/finances) для кампаний CPC
-    #[serde(rename = "cpcStep", skip_serializing_if = "Option::is_none")]
-    pub cpc_step: Option<i64>,
-    /// Минимальная сумма пополнения бюджета кампании в разменных единицах — 0,01 от базовой валюты [профиля продавца](https://cmp.wildberries.ru/campaigns/finances).  Например, минимальная сумма пополнения бюджета при `\"minTopUp\": 10000` и `\"currency\": \"UZS\"` — 100 узбекских сум
-    #[serde(rename = "minTopUp", skip_serializing_if = "Option::is_none")]
-    pub min_top_up: Option<i64>,
     /// Минимально допустимый размер дневного лимита, вне зависимости от ставок кампании. Указывается в разменных единицах — 0,01 от базовой валюты [профиля продавца](https://cmp.wildberries.ru/campaigns/finances)
     #[serde(rename = "minDailyLimit", skip_serializing_if = "Option::is_none")]
     pub min_daily_limit: Option<i64>,
+    /// Минимальная сумма пополнения бюджета кампании в разменных единицах — 0,01 от базовой валюты [профиля продавца](https://cmp.wildberries.ru/campaigns/finances).  Например, минимальная сумма пополнения бюджета при `\"minTopUp\": 10000` и `\"currency\": \"UZS\"` — 100 узбекских сум
+    #[serde(rename = "minTopUp", skip_serializing_if = "Option::is_none")]
+    pub min_top_up: Option<i64>,
 }
 
 impl V2GetConfigResponse {
     pub fn new() -> V2GetConfigResponse {
         V2GetConfigResponse {
+            cpc_max_bid: None,
+            cpc_step: None,
+            cpm_max_bid: None,
+            cpm_step: None,
             currency: None,
             currency_code: None,
-            cpm_step: None,
-            cpc_step: None,
-            min_top_up: None,
             min_daily_limit: None,
+            min_top_up: None,
         }
     }
 }

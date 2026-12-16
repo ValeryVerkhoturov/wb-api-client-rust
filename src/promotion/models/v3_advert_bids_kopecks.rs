@@ -15,7 +15,7 @@ use serde::{Deserialize, Serialize};
 pub struct V3AdvertBidsKopecks {
     #[serde(rename = "type", skip_serializing_if = "Option::is_none")]
     pub r#type: Option<models::V3Placements>,
-    /// Ставка
+    /// Ставка в разменных единицах — 0,01 от базовой валюты [профиля продавца](https://cmp.wildberries.ru/campaigns/finances)
     #[serde(rename = "value", skip_serializing_if = "Option::is_none")]
     pub value: Option<i64>,
 }
