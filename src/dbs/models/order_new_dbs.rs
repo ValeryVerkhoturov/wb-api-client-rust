@@ -108,8 +108,13 @@ pub struct OrderNewDbs {
     #[serde(rename = "isZeroOrder", skip_serializing_if = "Option::is_none")]
     pub is_zero_order: Option<bool>,
     /// ID стикера. Отображается только для заказов в ПВЗ
-    #[serde(rename = "wbStickerId", skip_serializing_if = "Option::is_none")]
-    pub wb_sticker_id: Option<i64>,
+    #[serde(
+        rename = "wbStickerId",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub wb_sticker_id: Option<Option<i64>>,
 }
 
 impl OrderNewDbs {
