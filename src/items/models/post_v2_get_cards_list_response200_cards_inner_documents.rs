@@ -20,6 +20,9 @@ pub struct PostV2GetCardsListResponse200CardsInnerDocuments {
     #[serde(rename = "overallVerdict", skip_serializing_if = "Option::is_none")]
     pub overall_verdict:
         Option<Box<models::PostV2GetCardsListResponse200CardsInnerDocumentsOverallVerdict>>,
+    /// Список документов с ошибками
+    #[serde(rename = "issues", skip_serializing_if = "Option::is_none")]
+    pub issues: Option<Vec<models::PostV2GetCardsListResponse200CardsInnerDocumentsIssuesInner>>,
     /// Подтверждение продавца, что для товара не требуются разрешительные документы:   - `true` —  продавец подтверждает, что документы не требуются. Все значения, переданные в `documents`, будут заменены на пустые значения   - `false` —  продавец не подтверждает, что документы не требуются  Обязательность документов проверяется при создании и изменении карточки товара. Если для товара требуются документы и указано значение `true`, карточка не пройдёт проверку
     #[serde(rename = "excludeDocuments", skip_serializing_if = "Option::is_none")]
     pub exclude_documents: Option<bool>,
@@ -31,6 +34,7 @@ impl PostV2GetCardsListResponse200CardsInnerDocuments {
         PostV2GetCardsListResponse200CardsInnerDocuments {
             items: None,
             overall_verdict: None,
+            issues: None,
             exclude_documents: None,
         }
     }

@@ -12,32 +12,26 @@ use crate::items::models;
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
-pub struct PostV3MediaFileResponse200 {
-    #[serde(rename = "data", skip_serializing_if = "Option::is_none")]
-    pub data: Option<serde_json::Value>,
-    /// Флаг ошибки
-    #[serde(rename = "error", skip_serializing_if = "Option::is_none")]
-    pub error: Option<bool>,
-    /// Описание ошибки
-    #[serde(rename = "errorText", skip_serializing_if = "Option::is_none")]
-    pub error_text: Option<String>,
-    /// Дополнительные ошибки
-    #[serde(
-        rename = "additionalErrors",
-        default,
-        with = "::serde_with::rust::double_option",
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub additional_errors: Option<Option<serde_json::Value>>,
+pub struct GetV3MediaTaskIdStatus200ResponseData {
+    /// Статус загрузки:   - `success` — успешно
+    #[serde(rename = "status")]
+    pub status: Status,
 }
 
-impl PostV3MediaFileResponse200 {
-    pub fn new() -> PostV3MediaFileResponse200 {
-        PostV3MediaFileResponse200 {
-            data: None,
-            error: None,
-            error_text: None,
-            additional_errors: None,
-        }
+impl GetV3MediaTaskIdStatus200ResponseData {
+    pub fn new(status: Status) -> GetV3MediaTaskIdStatus200ResponseData {
+        GetV3MediaTaskIdStatus200ResponseData { status }
+    }
+}
+/// Статус загрузки:   - `success` — успешно
+#[derive(Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize)]
+pub enum Status {
+    #[serde(rename = "success")]
+    Success,
+}
+
+impl Default for Status {
+    fn default() -> Status {
+        Self::Success
     }
 }

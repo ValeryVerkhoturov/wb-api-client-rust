@@ -66,7 +66,7 @@ pub struct ItemReturns200ResponseReportInner {
         skip_serializing_if = "Option::is_none"
     )]
     pub ready_to_return_dt: Option<Option<String>>,
-    /// Причина возврата.  Поле возвращается только при `\"returnType\":\"Возврат неопознанного товара\"`
+    /// Причина возврата. Поле возвращается только при `\"returnType\":\"Возврат неопознанного товара\"`
     #[serde(rename = "returnReason", skip_serializing_if = "Option::is_none")]
     pub return_reason: Option<String>,
     /// Тип возврата

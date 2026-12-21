@@ -31,15 +31,6 @@ pub struct GetUsersResponseUsersInner {
     /// Является ли пользователь владельцем профиля продавца
     #[serde(rename = "isOwner", skip_serializing_if = "Option::is_none")]
     pub is_owner: Option<bool>,
-    /// Имя пользователя. Поле будет отключено [21 декабря](https://dev.wildberries.ru/release-notes?id=619)
-    #[serde(rename = "firstName", skip_serializing_if = "Option::is_none")]
-    pub first_name: Option<String>,
-    /// Фамилия пользователя. Поле будет отключено [21 декабря](https://dev.wildberries.ru/release-notes?id=619)
-    #[serde(rename = "secondName", skip_serializing_if = "Option::is_none")]
-    pub second_name: Option<String>,
-    /// Отчество пользователя. Поле будет отключено [21 декабря](https://dev.wildberries.ru/release-notes?id=619)
-    #[serde(rename = "patronymic", skip_serializing_if = "Option::is_none")]
-    pub patronymic: Option<String>,
     /// Может ли пользователь одобрять возвраты товаров
     #[serde(rename = "goodsReturn", skip_serializing_if = "Option::is_none")]
     pub goods_return: Option<bool>,
@@ -67,9 +58,6 @@ impl GetUsersResponseUsersInner {
             phone: None,
             email: None,
             is_owner: None,
-            first_name: None,
-            second_name: None,
-            patronymic: None,
             goods_return: None,
             is_invitee: None,
             invitee_info: None,

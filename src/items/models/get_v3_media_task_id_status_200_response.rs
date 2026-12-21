@@ -12,32 +12,32 @@ use crate::items::models;
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
-pub struct PostV3MediaSaveResponse200 {
-    #[serde(rename = "data", skip_serializing_if = "Option::is_none")]
-    pub data: Option<serde_json::Value>,
+pub struct GetV3MediaTaskIdStatus200Response {
+    #[serde(rename = "data")]
+    pub data: Box<models::GetV3MediaTaskIdStatus200ResponseData>,
     /// Флаг ошибки
-    #[serde(rename = "error", skip_serializing_if = "Option::is_none")]
-    pub error: Option<bool>,
+    #[serde(rename = "error")]
+    pub error: bool,
     /// Описание ошибки
-    #[serde(rename = "errorText", skip_serializing_if = "Option::is_none")]
-    pub error_text: Option<String>,
+    #[serde(rename = "errorText")]
+    pub error_text: String,
     /// Дополнительные ошибки
-    #[serde(
-        rename = "additionalErrors",
-        default,
-        with = "::serde_with::rust::double_option",
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub additional_errors: Option<Option<serde_json::Value>>,
+    #[serde(rename = "additionalErrors", deserialize_with = "Option::deserialize")]
+    pub additional_errors: Option<String>,
 }
 
-impl PostV3MediaSaveResponse200 {
-    pub fn new() -> PostV3MediaSaveResponse200 {
-        PostV3MediaSaveResponse200 {
-            data: None,
-            error: None,
-            error_text: None,
-            additional_errors: None,
+impl GetV3MediaTaskIdStatus200Response {
+    pub fn new(
+        data: models::GetV3MediaTaskIdStatus200ResponseData,
+        error: bool,
+        error_text: String,
+        additional_errors: Option<String>,
+    ) -> GetV3MediaTaskIdStatus200Response {
+        GetV3MediaTaskIdStatus200Response {
+            data: Box::new(data),
+            error,
+            error_text,
+            additional_errors,
         }
     }
 }
