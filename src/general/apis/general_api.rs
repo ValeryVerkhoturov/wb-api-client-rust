@@ -29,7 +29,7 @@ pub enum DeleteV1UserError {
 #[serde(untagged)]
 pub enum GetPingError {
     Status401(models::GetPing401Response),
-    Status403(models::GetPing403Response),
+    Status403(models::GetPing401Response),
     Status429(models::GetPing401Response),
     UnknownValue(serde_json::Value),
 }

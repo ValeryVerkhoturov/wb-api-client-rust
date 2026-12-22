@@ -13,7 +13,7 @@ use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct ResponseError {
-    /// Данные ошибки
+    /// Данные ответа
     #[serde(
         rename = "data",
         default,

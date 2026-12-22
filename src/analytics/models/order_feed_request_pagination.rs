@@ -17,12 +17,12 @@ pub struct OrderFeedRequestPagination {
     /// Метка снимка данных, в рамках которого выполняется пагинация. Данные отчёта обновляются асинхронно. Чтобы не пропускать и не дублировать заказы, запросы одной выборки должны быть с одним и тем же `snapshotTime`. В первом запросе выборки (`\"offset\":0`) параметр не указывается, в каждом последующем запросе (`offset`>`0`) указывайте значение поля `snapshotTime` из ответа на **первый** запрос. При изменении значений периода и фильтров начинайте выборку заново с `\"offset\":0` и без `snapshotTime`
     #[serde(rename = "snapshotTime", skip_serializing_if = "Option::is_none")]
     pub snapshot_time: Option<String>,
-    /// Сколько элементов пропустить. Например, для значения `10` ответ начнётся с 11 элемента
+    /// Сколько элементов пропустить. Например, для значения `10` ответ начнется с 11 элемента
     #[serde(rename = "offset", skip_serializing_if = "Option::is_none")]
-    pub offset: Option<i32>,
-    /// Количество заказов в ответе
+    pub offset: Option<i64>,
+    /// Количество элементов на одной странице (пагинация)
     #[serde(rename = "limit", skip_serializing_if = "Option::is_none")]
-    pub limit: Option<i32>,
+    pub limit: Option<i64>,
 }
 
 impl OrderFeedRequestPagination {

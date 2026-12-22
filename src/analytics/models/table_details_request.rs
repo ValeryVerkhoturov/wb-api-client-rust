@@ -44,10 +44,10 @@ pub struct TableDetailsRequest {
     /// Показать данные по поисковым запросам без учёта подменного артикула
     #[serde(rename = "includeSearchTexts", skip_serializing_if = "Option::is_none")]
     pub include_search_texts: Option<bool>,
-    /// Количество товаров в ответе
+    /// Количество элементов на одной странице (пагинация)
     #[serde(rename = "limit")]
     pub limit: i64,
-    /// После какого элемента выдавать данные
+    /// Сколько элементов пропустить. Например, для значения `10` ответ начнется с 11 элемента
     #[serde(rename = "offset")]
     pub offset: i64,
 }

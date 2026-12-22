@@ -10,8 +10,6 @@ pub mod error_response;
 pub use self::error_response::ErrorResponse;
 pub mod get_ping_401_response;
 pub use self::get_ping_401_response::GetPing401Response;
-pub mod get_ping_403_response;
-pub use self::get_ping_403_response::GetPing403Response;
 pub mod get_ping_response200;
 pub use self::get_ping_response200::GetPingResponse200;
 pub mod get_users_response;

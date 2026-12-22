@@ -74,7 +74,7 @@ pub struct PostV2GetCardsListResponse200CardsInner {
     /// Дата и время создания
     #[serde(rename = "createdAt", skip_serializing_if = "Option::is_none")]
     pub created_at: Option<String>,
-    /// Дата и время изменения
+    /// Дата и время обновления
     #[serde(rename = "updatedAt", skip_serializing_if = "Option::is_none")]
     pub updated_at: Option<String>,
 }

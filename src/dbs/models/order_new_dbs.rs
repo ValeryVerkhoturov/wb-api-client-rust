@@ -56,7 +56,7 @@ pub struct OrderNewDbs {
         skip_serializing_if = "Option::is_none"
     )]
     pub rid: Option<Option<serde_json::Value>>,
-    /// Дата создания сборочного задания
+    /// Дата и время создания
     #[serde(rename = "createdAt", skip_serializing_if = "Option::is_none")]
     pub created_at: Option<String>,
     /// Тип доставки:   - `dbs` — доставка силами продавца   - `dbsPickupPoint` — доставка силами продавца в ПВЗ   - `edbs` — экспресс-доставка силами продавца

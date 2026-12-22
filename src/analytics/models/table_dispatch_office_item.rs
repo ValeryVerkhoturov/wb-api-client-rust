@@ -14,13 +14,16 @@ use serde::{Deserialize, Serialize};
 /// TableDispatchOfficeItem : Данные по региону отгрузки
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct TableDispatchOfficeItem {
-    /// [Страна отгрузки](https://dev.wildberries.ru/release-notes?id=605)
+    /// [Регион отгрузки](https://dev.wildberries.ru/release-notes?id=628)
     #[serde(rename = "regionName", skip_serializing_if = "Option::is_none")]
     pub region_name: Option<String>,
+    /// Страна отгрузки
+    #[serde(rename = "countryName", skip_serializing_if = "Option::is_none")]
+    pub country_name: Option<String>,
     /// Метрики по региону
     #[serde(rename = "metrics", skip_serializing_if = "Option::is_none")]
     pub metrics: Option<Box<models::TableDispatchOfficeMetrics>>,
-    /// [Данные по складам](https://dev.wildberries.ru/release-notes?id=605)
+    /// [Данные по складам](https://dev.wildberries.ru/release-notes?id=628)
     #[serde(rename = "offices", skip_serializing_if = "Option::is_none")]
     pub offices: Option<Vec<models::TableDispatchOfficeItemOfficesInner>>,
 }
@@ -30,6 +33,7 @@ impl TableDispatchOfficeItem {
     pub fn new() -> TableDispatchOfficeItem {
         TableDispatchOfficeItem {
             region_name: None,
+            country_name: None,
             metrics: None,
             offices: None,
         }

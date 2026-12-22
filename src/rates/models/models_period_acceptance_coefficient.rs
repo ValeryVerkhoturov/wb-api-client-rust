@@ -63,7 +63,7 @@ pub struct ModelsPeriodAcceptanceCoefficient {
         skip_serializing_if = "Option::is_none"
     )]
     pub delivery_additional_liter: Option<Option<String>>,
-    /// Стоимость хранения:   - для паллет — стоимость за одну паллету   - для коробов — стоимость хранения за первый литр
+    /// Стоимость хранения:   - **Для паллет** — стоимость за одну паллету   - **Для коробов** — стоимость хранения за первый литр
     #[serde(
         rename = "storageBaseLiter",
         default,

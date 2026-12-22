@@ -34,10 +34,10 @@ pub struct ItemsRequest {
     pub skip_deleted_nm: Option<bool>,
     #[serde(rename = "orderBy", skip_serializing_if = "Option::is_none")]
     pub order_by: Option<Box<models::OrderBy>>,
-    /// Количество карточек товара в ответе
+    /// Количество элементов на одной странице (пагинация)
     #[serde(rename = "limit", skip_serializing_if = "Option::is_none")]
     pub limit: Option<i64>,
-    /// Сколько элементов пропустить. Например, для значения `10` ответ начнётся с 11 элемента
+    /// Сколько элементов пропустить. Например, для значения `10` ответ начнется с 11 элемента
     #[serde(rename = "offset", skip_serializing_if = "Option::is_none")]
     pub offset: Option<i64>,
 }

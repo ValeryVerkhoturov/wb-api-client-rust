@@ -50,7 +50,7 @@ pub struct PostV2GetCardsTrashResponse200CardsInner {
     )]
     pub characteristics:
         Option<Option<Vec<models::PostV2GetCardsListResponse200CardsInnerCharacteristicsInner>>>,
-    /// Date and time the item was listed
+    /// Дата и время создания
     #[serde(rename = "createdAt", skip_serializing_if = "Option::is_none")]
     pub created_at: Option<String>,
     /// Дата и время помещения в корзину

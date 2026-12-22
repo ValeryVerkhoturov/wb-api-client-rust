@@ -33,7 +33,7 @@ pub struct GetV3SuppliesSupplyIdResponse200 {
     /// Флаг закрытия поставки:   - `true` — закрыта   - `false` — открыта
     #[serde(rename = "done", skip_serializing_if = "Option::is_none")]
     pub done: Option<bool>,
-    /// Дата создания поставки (RFC3339)
+    /// Дата и время создания
     #[serde(rename = "createdAt", skip_serializing_if = "Option::is_none")]
     pub created_at: Option<String>,
     /// Дата закрытия поставки (RFC3339)

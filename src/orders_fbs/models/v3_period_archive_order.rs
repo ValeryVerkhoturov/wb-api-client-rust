@@ -25,7 +25,7 @@ pub struct V3PeriodArchiveOrder {
         skip_serializing_if = "Option::is_none"
     )]
     pub color_code: Option<Option<String>>,
-    /// Дата создания заказа
+    /// Дата и время создания
     #[serde(rename = "createdAt", skip_serializing_if = "Option::is_none")]
     pub created_at: Option<String>,
     #[serde(

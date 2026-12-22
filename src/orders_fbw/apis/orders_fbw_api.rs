@@ -71,7 +71,7 @@ pub enum GetV1SuppliesIdError {
     Status400(models::ModelsPeriodErrorModel),
     Status401(models::PostV1AcceptanceOptions401Response),
     Status402(models::PostV1AcceptanceOptions402Response),
-    Status403(models::PostV1AcceptanceOptions403Response),
+    Status403(models::PostV1AcceptanceOptions401Response),
     Status404(models::ModelsPeriodErrorModel),
     Status429(models::PostV1AcceptanceOptions401Response),
     UnknownValue(serde_json::Value),
@@ -84,7 +84,7 @@ pub enum GetV1SuppliesIdGoodsError {
     Status400(models::ModelsPeriodErrorModel),
     Status401(models::PostV1AcceptanceOptions401Response),
     Status402(models::PostV1AcceptanceOptions402Response),
-    Status403(models::PostV1AcceptanceOptions403Response),
+    Status403(models::PostV1AcceptanceOptions401Response),
     Status429(models::PostV1AcceptanceOptions401Response),
     UnknownValue(serde_json::Value),
 }
@@ -96,7 +96,7 @@ pub enum GetV1SuppliesIdPackageError {
     Status400(models::ModelsPeriodErrorModel),
     Status401(models::PostV1AcceptanceOptions401Response),
     Status402(models::PostV1AcceptanceOptions402Response),
-    Status403(models::PostV1AcceptanceOptions403Response),
+    Status403(models::PostV1AcceptanceOptions401Response),
     Status429(models::PostV1AcceptanceOptions401Response),
     UnknownValue(serde_json::Value),
 }
@@ -119,7 +119,7 @@ pub enum GetV1SuppliesSupplyIdDiscrepanciesQuantityError {
 pub enum GetV1TransitTariffsError {
     Status401(models::PostV1AcceptanceOptions401Response),
     Status402(models::PostV1AcceptanceOptions402Response),
-    Status403(models::PostV1AcceptanceOptions403Response),
+    Status403(models::PostV1AcceptanceOptions401Response),
     Status429(models::PostV1AcceptanceOptions401Response),
     UnknownValue(serde_json::Value),
 }
@@ -130,7 +130,7 @@ pub enum GetV1TransitTariffsError {
 pub enum GetV1WarehousesError {
     Status401(models::PostV1AcceptanceOptions401Response),
     Status402(models::PostV1AcceptanceOptions402Response),
-    Status403(models::PostV1AcceptanceOptions403Response),
+    Status403(models::PostV1AcceptanceOptions401Response),
     Status404(),
     Status429(models::PostV1AcceptanceOptions401Response),
     UnknownValue(serde_json::Value),
@@ -143,7 +143,7 @@ pub enum PostV1AcceptanceOptionsError {
     Status400(models::ModelsPeriodErrorModel),
     Status401(models::PostV1AcceptanceOptions401Response),
     Status402(models::PostV1AcceptanceOptions402Response),
-    Status403(models::PostV1AcceptanceOptions403Response),
+    Status403(models::PostV1AcceptanceOptions401Response),
     Status404(),
     Status429(models::PostV1AcceptanceOptions401Response),
     UnknownValue(serde_json::Value),
@@ -180,7 +180,7 @@ pub enum PostV1SuppliesError {
     Status400(models::ModelsPeriodErrorModel),
     Status401(models::PostV1AcceptanceOptions401Response),
     Status402(models::PostV1AcceptanceOptions402Response),
-    Status403(models::PostV1AcceptanceOptions403Response),
+    Status403(models::PostV1AcceptanceOptions401Response),
     Status429(models::PostV1AcceptanceOptions401Response),
     UnknownValue(serde_json::Value),
 }

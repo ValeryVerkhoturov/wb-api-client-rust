@@ -19,7 +19,7 @@ pub struct Response400 {
     /// ID внутреннего сервиса WB
     #[serde(rename = "origin", skip_serializing_if = "Option::is_none")]
     pub origin: Option<String>,
-    /// Уникальный ID запроса
+    /// ID запроса
     #[serde(rename = "request_id", skip_serializing_if = "Option::is_none")]
     pub request_id: Option<String>,
     /// HTTP статус-код

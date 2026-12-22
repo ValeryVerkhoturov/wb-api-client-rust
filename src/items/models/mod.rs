@@ -72,8 +72,6 @@ pub mod get_v2_list_goods_size_nm_200_response;
 pub use self::get_v2_list_goods_size_nm_200_response::GetV2ListGoodsSizeNm200Response;
 pub mod get_v2_list_goods_size_nm_200_response_data;
 pub use self::get_v2_list_goods_size_nm_200_response_data::GetV2ListGoodsSizeNm200ResponseData;
-pub mod get_v2_object_all_403_response;
-pub use self::get_v2_object_all_403_response::GetV2ObjectAll403Response;
 pub mod get_v2_object_all_response200;
 pub use self::get_v2_object_all_response200::GetV2ObjectAllResponse200;
 pub mod get_v2_object_all_response200_data_inner;

@@ -20,7 +20,7 @@ pub struct SetRecomResErrorsInner {
     /// Значение параметра `recomNm`
     #[serde(rename = "recomNm", skip_serializing_if = "Option::is_none")]
     pub recom_nm: Option<String>,
-    /// Сообщение об ошибке
+    /// Описание ошибки
     #[serde(rename = "message", skip_serializing_if = "Option::is_none")]
     pub message: Option<String>,
 }

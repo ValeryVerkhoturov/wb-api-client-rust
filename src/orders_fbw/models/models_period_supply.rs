@@ -54,17 +54,11 @@ pub struct ModelsPeriodSupply {
         skip_serializing_if = "Option::is_none"
     )]
     pub updated_date: Option<Option<String>>,
-    /// ID статуса поставки:   - `1` — Не запланировано   - `2` — Запланировано   - `3` — Отгрузка разрешена   - `4` — Идёт приёмка   - `5` — Принято   - `6` — Отгружено на воротах
     #[serde(rename = "statusID", skip_serializing_if = "Option::is_none")]
-    pub status_id: Option<StatusId>,
+    pub status_id: Option<Box<i64>>,
     /// ID типа поставки:   - `0` — Без коробов (виртуальная поставка)   - `1` и `2` — Короба   - `5` — Монопаллеты   - `6` — Суперсейф
-    #[serde(
-        rename = "boxTypeID",
-        default,
-        with = "::serde_with::rust::double_option",
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub box_type_id: Option<Option<serde_json::Value>>,
+    #[serde(rename = "boxTypeID", skip_serializing_if = "Option::is_none")]
+    pub box_type_id: Option<i64>,
     /// Тип поставки — **Поштучная палета**:   - `true` — да   - `false` — нет    Поле возвращается только при `\"boxTypeID\": 2`
     #[serde(rename = "isBoxOnPallet", skip_serializing_if = "Option::is_none")]
     pub is_box_on_pallet: Option<bool>,
@@ -84,27 +78,5 @@ impl ModelsPeriodSupply {
             box_type_id: None,
             is_box_on_pallet: None,
         }
-    }
-}
-/// ID статуса поставки:   - `1` — Не запланировано   - `2` — Запланировано   - `3` — Отгрузка разрешена   - `4` — Идёт приёмка   - `5` — Принято   - `6` — Отгружено на воротах
-#[derive(Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize)]
-pub enum StatusId {
-    #[serde(rename = "1")]
-    Variant1,
-    #[serde(rename = "2")]
-    Variant2,
-    #[serde(rename = "3")]
-    Variant3,
-    #[serde(rename = "4")]
-    Variant4,
-    #[serde(rename = "5")]
-    Variant5,
-    #[serde(rename = "6")]
-    Variant6,
-}
-
-impl Default for StatusId {
-    fn default() -> StatusId {
-        Self::Variant1
     }
 }

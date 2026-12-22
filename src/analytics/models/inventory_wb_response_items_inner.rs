@@ -19,15 +19,21 @@ pub struct InventoryWbResponseItemsInner {
     /// ID размера
     #[serde(rename = "chrtId", skip_serializing_if = "Option::is_none")]
     pub chrt_id: Option<i64>,
-    /// [ID склада](https://dev.wildberries.ru/release-notes?id=605)
+    /// [ID склада](https://dev.wildberries.ru/release-notes?id=628)
     #[serde(rename = "warehouseId", skip_serializing_if = "Option::is_none")]
     pub warehouse_id: Option<i64>,
-    /// [Название склада](https://dev.wildberries.ru/release-notes?id=605)
+    /// [Название склада](https://dev.wildberries.ru/release-notes?id=628)
     #[serde(rename = "warehouseName", skip_serializing_if = "Option::is_none")]
     pub warehouse_name: Option<String>,
-    /// [Страна отгрузки](https://dev.wildberries.ru/release-notes?id=605)
+    /// [Регион отгрузки](https://dev.wildberries.ru/release-notes?id=628)
     #[serde(rename = "regionName", skip_serializing_if = "Option::is_none")]
     pub region_name: Option<String>,
+    /// Страна отгрузки
+    #[serde(rename = "countryName", skip_serializing_if = "Option::is_none")]
+    pub country_name: Option<String>,
+    /// Тип товара:   - `XLRG` — сверхгабаритный товар (СГТ)   - `\"\"` — другие товары, кроме СГТ
+    #[serde(rename = "cargoType", skip_serializing_if = "Option::is_none")]
+    pub cargo_type: Option<CargoType>,
     /// Количество товара на складе, доступное покупателям для добавления в корзину
     #[serde(rename = "quantity", skip_serializing_if = "Option::is_none")]
     pub quantity: Option<i64>,
@@ -47,9 +53,25 @@ impl InventoryWbResponseItemsInner {
             warehouse_id: None,
             warehouse_name: None,
             region_name: None,
+            country_name: None,
+            cargo_type: None,
             quantity: None,
             in_way_to_client: None,
             in_way_from_client: None,
         }
+    }
+}
+/// Тип товара:   - `XLRG` — сверхгабаритный товар (СГТ)   - `\"\"` — другие товары, кроме СГТ
+#[derive(Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize)]
+pub enum CargoType {
+    #[serde(rename = "XLRG")]
+    Xlrg,
+    #[serde(rename = "")]
+    Empty,
+}
+
+impl Default for CargoType {
+    fn default() -> CargoType {
+        Self::Xlrg
     }
 }

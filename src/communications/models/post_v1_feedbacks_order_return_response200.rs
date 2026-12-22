@@ -20,7 +20,7 @@ pub struct PostV1FeedbacksOrderReturnResponse200 {
         skip_serializing_if = "Option::is_none"
     )]
     pub data: Option<Option<serde_json::Value>>,
-    /// Есть ли ошибка
+    /// Флаг ошибки
     #[serde(rename = "error", skip_serializing_if = "Option::is_none")]
     pub error: Option<bool>,
     /// Описание ошибки

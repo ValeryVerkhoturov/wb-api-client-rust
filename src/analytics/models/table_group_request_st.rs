@@ -37,10 +37,10 @@ pub struct TableGroupRequestSt {
     pub availability_filters: Vec<AvailabilityFilters>,
     #[serde(rename = "orderBy")]
     pub order_by: Box<models::TableOrderBy>,
-    /// Количество групп в ответе
+    /// Количество элементов на одной странице (пагинация)
     #[serde(rename = "limit", skip_serializing_if = "Option::is_none")]
     pub limit: Option<i64>,
-    /// После какого элемента выдавать данные
+    /// Сколько элементов пропустить. Например, для значения `10` ответ начнется с 11 элемента
     #[serde(rename = "offset")]
     pub offset: i64,
 }

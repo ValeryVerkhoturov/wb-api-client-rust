@@ -13,12 +13,15 @@ use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct TableDispatchOfficeItemOfficesInner {
-    /// [ID склада](https://dev.wildberries.ru/release-notes?id=605)
+    /// [ID склада](https://dev.wildberries.ru/release-notes?id=628)
     #[serde(rename = "officeID", skip_serializing_if = "Option::is_none")]
     pub office_id: Option<i64>,
-    /// [Название склада](https://dev.wildberries.ru/release-notes?id=605)
+    /// [Название склада](https://dev.wildberries.ru/release-notes?id=628)
     #[serde(rename = "officeName", skip_serializing_if = "Option::is_none")]
     pub office_name: Option<String>,
+    /// Тип товара:   - `XLRG` — сверхгабаритный товар (СГТ)   - `\"\"` — другие товары, кроме СГТ
+    #[serde(rename = "cargoType", skip_serializing_if = "Option::is_none")]
+    pub cargo_type: Option<CargoType>,
     /// Метрики по складу
     #[serde(rename = "metrics", skip_serializing_if = "Option::is_none")]
     pub metrics: Option<Box<models::TableDispatchOfficeMetrics>>,
@@ -29,7 +32,22 @@ impl TableDispatchOfficeItemOfficesInner {
         TableDispatchOfficeItemOfficesInner {
             office_id: None,
             office_name: None,
+            cargo_type: None,
             metrics: None,
         }
+    }
+}
+/// Тип товара:   - `XLRG` — сверхгабаритный товар (СГТ)   - `\"\"` — другие товары, кроме СГТ
+#[derive(Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize)]
+pub enum CargoType {
+    #[serde(rename = "XLRG")]
+    Xlrg,
+    #[serde(rename = "")]
+    Empty,
+}
+
+impl Default for CargoType {
+    fn default() -> CargoType {
+        Self::Xlrg
     }
 }

@@ -13,16 +13,16 @@ use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct ModelsPeriodDraftItem {
-    /// ID черновика
+    /// ID черновика поставки
     #[serde(rename = "draftId", skip_serializing_if = "Option::is_none")]
-    pub draft_id: Option<String>,
+    pub draft_id: Option<uuid::Uuid>,
     /// Телефон пользователя, создавшего черновик
     #[serde(rename = "phone", skip_serializing_if = "Option::is_none")]
     pub phone: Option<String>,
-    /// Дата и время создания черновика
+    /// Дата и время создания
     #[serde(rename = "createdAt", skip_serializing_if = "Option::is_none")]
     pub created_at: Option<String>,
-    /// Дата и время последнего обновления черновика
+    /// Дата и время обновления
     #[serde(rename = "updatedAt", skip_serializing_if = "Option::is_none")]
     pub updated_at: Option<String>,
     /// Количество баркодов

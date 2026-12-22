@@ -13,9 +13,9 @@ use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct ModelsPeriodDraftCreateResponse {
-    /// ID черновика
+    /// ID черновика поставки
     #[serde(rename = "draftId", skip_serializing_if = "Option::is_none")]
-    pub draft_id: Option<String>,
+    pub draft_id: Option<uuid::Uuid>,
 }
 
 impl ModelsPeriodDraftCreateResponse {

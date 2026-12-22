@@ -16,7 +16,7 @@ pub struct GetV1FeedbacksCountResponse200 {
     /// Количество отзывов
     #[serde(rename = "data", skip_serializing_if = "Option::is_none")]
     pub data: Option<i64>,
-    /// Есть ли ошибка
+    /// Флаг ошибки
     #[serde(rename = "error", skip_serializing_if = "Option::is_none")]
     pub error: Option<bool>,
     /// Описание ошибки

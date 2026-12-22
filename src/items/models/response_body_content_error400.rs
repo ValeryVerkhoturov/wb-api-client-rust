@@ -13,7 +13,7 @@ use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct ResponseBodyContentError400 {
-    /// Данные ошибки
+    /// Данные ответа
     #[serde(
         rename = "data",
         default,

@@ -22,7 +22,7 @@ pub struct ErrorResponse {
     /// ID запроса
     #[serde(rename = "requestId", skip_serializing_if = "Option::is_none")]
     pub request_id: Option<String>,
-    /// Название внутреннего сервиса
+    /// ID внутреннего сервиса WB
     #[serde(rename = "origin", skip_serializing_if = "Option::is_none")]
     pub origin: Option<String>,
     /// HTTP статус-код

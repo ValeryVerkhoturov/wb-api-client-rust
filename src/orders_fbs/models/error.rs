@@ -19,7 +19,7 @@ pub struct Error {
     /// Описание ошибки
     #[serde(rename = "message", skip_serializing_if = "Option::is_none")]
     pub message: Option<String>,
-    /// Дополнительные данные ошибки
+    /// Данные ответа
     #[serde(
         rename = "data",
         default,

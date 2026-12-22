@@ -57,7 +57,7 @@ pub enum DeleteV3WarehousesWarehouseIdError {
 pub enum GetV1BrandsError {
     Status400(models::BrandsResponseError),
     Status401(models::GetV2ObjectParentAll401Response),
-    Status403(models::GetV2ObjectAll403Response),
+    Status403(models::GetV2ObjectParentAll401Response),
     Status404(models::BrandsResponseError),
     Status429(models::GetV2ObjectParentAll401Response),
     UnknownValue(serde_json::Value),
@@ -245,7 +245,7 @@ pub enum GetV2ListGoodsSizeNmError {
 #[serde(untagged)]
 pub enum GetV2ObjectAllError {
     Status401(models::GetV2ObjectParentAll401Response),
-    Status403(models::GetV2ObjectAll403Response),
+    Status403(models::GetV2ObjectParentAll401Response),
     Status429(models::GetV2ObjectParentAll401Response),
     UnknownValue(serde_json::Value),
 }
@@ -468,7 +468,7 @@ pub enum PostV2CardsUploadError {
     Status400(models::ResponseBodyContentError400),
     Status401(models::GetV2ObjectParentAll401Response),
     Status402(models::GetV2Tags402Response),
-    Status403(models::GetV2ObjectAll403Response),
+    Status403(models::GetV2ObjectParentAll401Response),
     Status413(models::PostV2CardsUploadResponse413),
     Status429(models::GetV2ObjectParentAll401Response),
     UnknownValue(serde_json::Value),
@@ -481,7 +481,7 @@ pub enum PostV2CardsUploadAddError {
     Status400(models::ResponseBodyContentError400),
     Status401(models::GetV2ObjectParentAll401Response),
     Status402(models::GetV2Tags402Response),
-    Status403(models::GetV2ObjectAll403Response),
+    Status403(models::GetV2ObjectParentAll401Response),
     Status413(models::PostV2CardsUploadAddResponse413),
     Status429(models::GetV2ObjectParentAll401Response),
     UnknownValue(serde_json::Value),
@@ -3102,7 +3102,7 @@ pub async fn post_v3_media_save(
     }
 }
 
-/// Метод возвращает данные об остатках товаров на [складах продавца](https://dev.wildberries.ru/openapi/item-management#tag/sellerWarehouses).  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца для всех методов **остатков на складах продавца** кроме метода [удаления остатков](https://dev.wildberries.ru/openapi/item-management#tag/sellerWarehousesInventory/operation/deleteV3StocksWarehouseId): | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 3 запроса | 20 сек | 2 запроса | Один запрос с кодами ответов `4XX` учитывается как 10 запросов  ---  В [песочнице](https://dev.wildberries.ru/sandbox) — максимум 1 запрос в секунду суммарно для всех методов **Маркетплейса**.  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/items/post-api-v3-stocks-warehouseid
+/// Метод возвращает данные об остатках товаров на [складах продавца](https://dev.wildberries.ru/openapi/item-management#tag/sellerWarehouses).  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца для всех методов **остатков на складах продавца** кроме метода [удаления остатков](https://dev.wildberries.ru/openapi/item-management#tag/sellerWarehousesInventory/operation/deleteV3StocksWarehouseId): | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 300 запросов | 200 мс | 20 запросов | Один запрос с кодами ответов `4XX` учитывается как 10 запросов  ---  В [песочнице](https://dev.wildberries.ru/sandbox) — максимум 1 запрос в секунду суммарно для всех методов **Маркетплейса**.  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/items/post-api-v3-stocks-warehouseid
 pub async fn post_v3_stocks_warehouse_id(
     configuration: &configuration::Configuration,
     warehouse_id: i64,
@@ -3238,7 +3238,7 @@ pub async fn put_v3_dbw_warehouses_warehouse_id_contacts(
     }
 }
 
-/// Метод обновляет количество остатков товаров продавца [в списке](https://dev.wildberries.ru/openapi/item-management#tag/sellerWarehousesInventory/operation/postV3StocksWarehouseId).  Названия параметров запроса не валидируются. При отправке некорректных названий вы получите успешный ответ (`204`), но остатки не обновятся.  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца для всех методов **остатков на складах продавца** кроме метода [удаления остатков](https://dev.wildberries.ru/openapi/item-management#tag/sellerWarehousesInventory/operation/deleteV3StocksWarehouseId): | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 3 запроса | 20 сек | 2 запроса | Один запрос с кодами ответов `4XX` учитывается как 10 запросов  ---  В [песочнице](https://dev.wildberries.ru/sandbox) — максимум 1 запрос в секунду суммарно для всех методов **Маркетплейса**.  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/items/put-api-v3-stocks-warehouseid
+/// Метод обновляет количество остатков товаров продавца [в списке](https://dev.wildberries.ru/openapi/item-management#tag/sellerWarehousesInventory/operation/postV3StocksWarehouseId).  Названия параметров запроса не валидируются. При отправке некорректных названий вы получите успешный ответ (`204`), но остатки не обновятся.  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца для всех методов **остатков на складах продавца** кроме метода [удаления остатков](https://dev.wildberries.ru/openapi/item-management#tag/sellerWarehousesInventory/operation/deleteV3StocksWarehouseId): | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 300 запросов | 200 мс | 20 запросов | Один запрос с кодами ответов `4XX` учитывается как 10 запросов  ---  В [песочнице](https://dev.wildberries.ru/sandbox) — максимум 1 запрос в секунду суммарно для всех методов **Маркетплейса**.  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/items/put-api-v3-stocks-warehouseid
 pub async fn put_v3_stocks_warehouse_id(
     configuration: &configuration::Configuration,
     warehouse_id: i64,

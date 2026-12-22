@@ -13,14 +13,9 @@ use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct ApiPeriodOrdersResponses {
-    /// Уникальный ID запроса
-    #[serde(
-        rename = "requestId",
-        default,
-        with = "::serde_with::rust::double_option",
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub request_id: Option<Option<serde_json::Value>>,
+    /// ID запроса
+    #[serde(rename = "requestId", skip_serializing_if = "Option::is_none")]
+    pub request_id: Option<String>,
     #[serde(rename = "results", skip_serializing_if = "Option::is_none")]
     pub results: Option<Vec<models::ApiPeriodOrdersResponse>>,
 }

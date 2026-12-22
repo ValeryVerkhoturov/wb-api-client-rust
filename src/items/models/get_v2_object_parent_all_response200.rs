@@ -15,7 +15,7 @@ use serde::{Deserialize, Serialize};
 pub struct GetV2ObjectParentAllResponse200 {
     #[serde(rename = "data", skip_serializing_if = "Option::is_none")]
     pub data: Option<Vec<models::GetV2ObjectParentAllResponse200DataInner>>,
-    /// Флаг наличия ошибки
+    /// Флаг ошибки
     #[serde(rename = "error", skip_serializing_if = "Option::is_none")]
     pub error: Option<bool>,
     /// Описание ошибки
@@ -28,7 +28,7 @@ pub struct GetV2ObjectParentAllResponse200 {
         with = "::serde_with::rust::double_option",
         skip_serializing_if = "Option::is_none"
     )]
-    pub additional_errors: Option<Option<String>>,
+    pub additional_errors: Option<Option<serde_json::Value>>,
 }
 
 impl GetV2ObjectParentAllResponse200 {

@@ -16,9 +16,8 @@ pub struct ModelsPeriodSupplyDetails {
     /// Телефон пользователя, создавшего поставку
     #[serde(rename = "phone", skip_serializing_if = "Option::is_none")]
     pub phone: Option<String>,
-    /// ID статуса поставки:   - `1` — Не запланировано   - `2` — Запланировано   - `3` — Отгрузка разрешена   - `4` — Идёт приёмка   - `5` — Принято   - `6` — Отгружено на воротах
     #[serde(rename = "statusID", skip_serializing_if = "Option::is_none")]
-    pub status_id: Option<StatusId>,
+    pub status_id: Option<Box<i64>>,
     /// ID типа виртуальной поставки. Отображается только для поставок с `\"boxTypeID\":0`.   - `0` — Перенос остатков   - `1` — Обезличка   - `4` — QR-поставка   - `5` — Допринято   - `6` — Скан-приёмка
     #[serde(rename = "virtualTypeID", skip_serializing_if = "Option::is_none")]
     pub virtual_type_id: Option<i64>,
@@ -200,27 +199,5 @@ impl ModelsPeriodSupplyDetails {
             is_box_on_pallet: None,
             corrected_quantity: None,
         }
-    }
-}
-/// ID статуса поставки:   - `1` — Не запланировано   - `2` — Запланировано   - `3` — Отгрузка разрешена   - `4` — Идёт приёмка   - `5` — Принято   - `6` — Отгружено на воротах
-#[derive(Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize)]
-pub enum StatusId {
-    #[serde(rename = "1")]
-    Variant1,
-    #[serde(rename = "2")]
-    Variant2,
-    #[serde(rename = "3")]
-    Variant3,
-    #[serde(rename = "4")]
-    Variant4,
-    #[serde(rename = "5")]
-    Variant5,
-    #[serde(rename = "6")]
-    Variant6,
-}
-
-impl Default for StatusId {
-    fn default() -> StatusId {
-        Self::Variant1
     }
 }

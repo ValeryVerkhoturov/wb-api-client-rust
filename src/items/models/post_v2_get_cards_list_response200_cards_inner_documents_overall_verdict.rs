@@ -29,8 +29,13 @@ pub struct PostV2GetCardsListResponse200CardsInnerDocumentsOverallVerdict {
     )]
     pub reason: Option<Option<String>>,
     /// Дата и время проверки карточки товара
-    #[serde(rename = "createdAt", skip_serializing_if = "Option::is_none")]
-    pub created_at: Option<String>,
+    #[serde(
+        rename = "createdAt",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub created_at: Option<Option<serde_json::Value>>,
 }
 
 impl PostV2GetCardsListResponse200CardsInnerDocumentsOverallVerdict {

@@ -19,7 +19,7 @@ pub struct PutV3StocksWarehouseIdResponse409Inner {
     /// Код ошибки
     #[serde(rename = "code", skip_serializing_if = "Option::is_none")]
     pub code: Option<String>,
-    /// Детали ошибки
+    /// Описание ошибки
     #[serde(rename = "message", skip_serializing_if = "Option::is_none")]
     pub message: Option<String>,
 }

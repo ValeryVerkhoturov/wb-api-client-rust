@@ -41,7 +41,7 @@ pub enum GetV0AutobidError {
 pub enum GetV0BidsRecommendationsError {
     Status400(String),
     Status401(models::GetV1PromotionCount401Response),
-    Status403(models::GetV1PromotionCount403Response),
+    Status403(models::GetV1PromotionCount401Response),
     Status429(models::GetV1PromotionCount401Response),
     UnknownValue(serde_json::Value),
 }
@@ -63,7 +63,7 @@ pub enum GetV0DailyLimitsError {
 pub enum GetV0DeleteError {
     Status400(models::ResponseAdvError1),
     Status401(models::GetV1PromotionCount401Response),
-    Status403(models::GetV1PromotionCount403Response),
+    Status403(models::GetV1PromotionCount401Response),
     Status429(models::GetV1PromotionCount401Response),
     UnknownValue(serde_json::Value),
 }
@@ -74,7 +74,7 @@ pub enum GetV0DeleteError {
 pub enum GetV0PauseError {
     Status400(models::Http400Response),
     Status401(models::GetV1PromotionCount401Response),
-    Status403(models::GetV1PromotionCount403Response),
+    Status403(models::GetV1PromotionCount401Response),
     Status422(String),
     Status429(models::GetV1PromotionCount401Response),
     UnknownValue(serde_json::Value),
@@ -97,7 +97,7 @@ pub enum GetV0PositionsError {
 pub enum GetV0StartError {
     Status400(models::Http400Response),
     Status401(models::GetV1PromotionCount401Response),
-    Status403(models::GetV1PromotionCount403Response),
+    Status403(models::GetV1PromotionCount401Response),
     Status422(String),
     Status429(models::GetV1PromotionCount401Response),
     UnknownValue(serde_json::Value),
@@ -109,7 +109,7 @@ pub enum GetV0StartError {
 pub enum GetV0StopError {
     Status400(models::Http400Response),
     Status401(models::GetV1PromotionCount401Response),
-    Status403(models::GetV1PromotionCount403Response),
+    Status403(models::GetV1PromotionCount401Response),
     Status422(String),
     Status429(models::GetV1PromotionCount401Response),
     UnknownValue(serde_json::Value),
@@ -121,7 +121,7 @@ pub enum GetV0StopError {
 pub enum GetV1AdvertError {
     Status400(String),
     Status401(models::GetV1PromotionCount401Response),
-    Status403(models::GetV1PromotionCount403Response),
+    Status403(models::GetV1PromotionCount401Response),
     Status429(models::GetV1PromotionCount401Response),
     UnknownValue(serde_json::Value),
 }
@@ -131,7 +131,7 @@ pub enum GetV1AdvertError {
 #[serde(untagged)]
 pub enum GetV1AdvertsError {
     Status401(models::GetV1PromotionCount401Response),
-    Status403(models::GetV1PromotionCount403Response),
+    Status403(models::GetV1PromotionCount401Response),
     Status429(models::GetV1PromotionCount401Response),
     UnknownValue(serde_json::Value),
 }
@@ -142,7 +142,7 @@ pub enum GetV1AdvertsError {
 pub enum GetV1BalanceError {
     Status400(String),
     Status401(models::GetV1PromotionCount401Response),
-    Status403(models::GetV1PromotionCount403Response),
+    Status403(models::GetV1PromotionCount401Response),
     Status429(models::GetV1PromotionCount401Response),
     UnknownValue(serde_json::Value),
 }
@@ -154,7 +154,7 @@ pub enum GetV1CalendarPromotionsError {
     Status400(models::GetV1CalendarPromotions400Response),
     Status401(models::GetV1PromotionCount401Response),
     Status402(models::GetV1CalendarPromotions402Response),
-    Status403(models::GetV1PromotionCount403Response),
+    Status403(models::GetV1PromotionCount401Response),
     Status429(models::GetV1PromotionCount401Response),
     UnknownValue(serde_json::Value),
 }
@@ -166,7 +166,7 @@ pub enum GetV1CalendarPromotionsDetailsError {
     Status400(models::GetV1CalendarPromotions400Response),
     Status401(models::GetV1PromotionCount401Response),
     Status402(models::GetV1CalendarPromotions402Response),
-    Status403(models::GetV1PromotionCount403Response),
+    Status403(models::GetV1PromotionCount401Response),
     Status429(models::GetV1PromotionCount401Response),
     UnknownValue(serde_json::Value),
 }
@@ -175,11 +175,11 @@ pub enum GetV1CalendarPromotionsDetailsError {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum GetV1CalendarPromotionsNomenclaturesError {
-    Status400(models::GetV1CalendarPromotionsNomenclatures400Response),
+    Status400(models::GetV1CalendarPromotions400Response),
     Status401(models::GetV1PromotionCount401Response),
     Status402(models::GetV1CalendarPromotions402Response),
-    Status403(models::GetV1PromotionCount403Response),
-    Status422(models::GetV1CalendarPromotionsNomenclatures422Response),
+    Status403(models::GetV1PromotionCount401Response),
+    Status422(models::GetV1CalendarPromotions400Response),
     Status429(models::GetV1PromotionCount401Response),
     UnknownValue(serde_json::Value),
 }
@@ -199,7 +199,7 @@ pub enum GetV1ConfigError {
 #[serde(untagged)]
 pub enum GetV1CountError {
     Status401(models::GetV1PromotionCount401Response),
-    Status403(models::GetV1PromotionCount403Response),
+    Status403(models::GetV1PromotionCount401Response),
     Status429(models::GetV1PromotionCount401Response),
     UnknownValue(serde_json::Value),
 }
@@ -210,7 +210,7 @@ pub enum GetV1CountError {
 pub enum GetV1PaymentsError {
     Status400(String),
     Status401(models::GetV1PromotionCount401Response),
-    Status403(models::GetV1PromotionCount403Response),
+    Status403(models::GetV1PromotionCount401Response),
     Status429(models::GetV1PromotionCount401Response),
     UnknownValue(serde_json::Value),
 }
@@ -220,7 +220,7 @@ pub enum GetV1PaymentsError {
 #[serde(untagged)]
 pub enum GetV1PromotionCountError {
     Status401(models::GetV1PromotionCount401Response),
-    Status403(models::GetV1PromotionCount403Response),
+    Status403(models::GetV1PromotionCount401Response),
     Status429(models::GetV1PromotionCount401Response),
     UnknownValue(serde_json::Value),
 }
@@ -230,7 +230,7 @@ pub enum GetV1PromotionCountError {
 #[serde(untagged)]
 pub enum GetV1SupplierSubjectsError {
     Status401(models::GetV1PromotionCount401Response),
-    Status403(models::GetV1PromotionCount403Response),
+    Status403(models::GetV1PromotionCount401Response),
     Status404(),
     Status429(models::GetV1PromotionCount401Response),
     UnknownValue(serde_json::Value),
@@ -242,7 +242,7 @@ pub enum GetV1SupplierSubjectsError {
 pub enum GetV1UpdError {
     Status400(String),
     Status401(models::GetV1PromotionCount401Response),
-    Status403(models::GetV1PromotionCount403Response),
+    Status403(models::GetV1PromotionCount401Response),
     Status429(models::GetV1PromotionCount401Response),
     UnknownValue(serde_json::Value),
 }
@@ -253,7 +253,7 @@ pub enum GetV1UpdError {
 pub enum GetV2AdvertsError {
     Status400(models::Response400),
     Status401(models::GetV1PromotionCount401Response),
-    Status403(models::GetV1PromotionCount403Response),
+    Status403(models::GetV1PromotionCount401Response),
     Status429(models::GetV1PromotionCount401Response),
     UnknownValue(serde_json::Value),
 }
@@ -264,7 +264,7 @@ pub enum GetV2AdvertsError {
 pub enum GetV3AdvertsError {
     Status400(models::Response400),
     Status401(models::GetV1PromotionCount401Response),
-    Status403(models::GetV1PromotionCount403Response),
+    Status403(models::GetV1PromotionCount401Response),
     Status429(models::GetV1PromotionCount401Response),
     UnknownValue(serde_json::Value),
 }
@@ -275,7 +275,7 @@ pub enum GetV3AdvertsError {
 pub enum GetV3FullstatsError {
     Status400(models::FullStatsError),
     Status401(models::GetV1PromotionCount401Response),
-    Status403(models::GetV1PromotionCount403Response),
+    Status403(models::GetV1PromotionCount401Response),
     Status429(models::GetV1PromotionCount401Response),
     UnknownValue(serde_json::Value),
 }
@@ -286,7 +286,7 @@ pub enum GetV3FullstatsError {
 pub enum GetV4FullstatsError {
     Status400(models::StandardizedBatchError),
     Status401(models::GetV1PromotionCount401Response),
-    Status403(models::GetV1PromotionCount403Response),
+    Status403(models::GetV1PromotionCount401Response),
     Status429(models::GetV1PromotionCount401Response),
     UnknownValue(serde_json::Value),
 }
@@ -297,7 +297,7 @@ pub enum GetV4FullstatsError {
 pub enum PatchV0AuctionNmsError {
     Status400(models::Response400),
     Status401(models::GetV1PromotionCount401Response),
-    Status403(models::GetV1PromotionCount403Response),
+    Status403(models::GetV1PromotionCount401Response),
     Status429(models::GetV1PromotionCount401Response),
     UnknownValue(serde_json::Value),
 }
@@ -308,7 +308,7 @@ pub enum PatchV0AuctionNmsError {
 pub enum PatchV1BidsError {
     Status400(models::Response400),
     Status401(models::GetV1PromotionCount401Response),
-    Status403(models::GetV1PromotionCount403Response),
+    Status403(models::GetV1PromotionCount401Response),
     Status429(models::GetV1PromotionCount401Response),
     UnknownValue(serde_json::Value),
 }
@@ -352,7 +352,7 @@ pub enum PostV0NormqueryGetMinusError {
 pub enum PostV0NormqueryListError {
     Status400(models::Response400),
     Status401(models::GetV1PromotionCount401Response),
-    Status403(models::GetV1PromotionCount403Response),
+    Status403(models::GetV1PromotionCount401Response),
     Status429(models::GetV1PromotionCount401Response),
     UnknownValue(serde_json::Value),
 }
@@ -385,7 +385,7 @@ pub enum PostV0NormqueryStatsError {
 pub enum PostV0RenameError {
     Status400(String),
     Status401(models::GetV1PromotionCount401Response),
-    Status403(models::GetV1PromotionCount403Response),
+    Status403(models::GetV1PromotionCount401Response),
     Status422(String),
     Status429(models::GetV1PromotionCount401Response),
     UnknownValue(serde_json::Value),
@@ -397,7 +397,7 @@ pub enum PostV0RenameError {
 pub enum PostV1BidsMinError {
     Status400(models::StandardizedBatchError),
     Status401(models::GetV1PromotionCount401Response),
-    Status403(models::GetV1PromotionCount403Response),
+    Status403(models::GetV1PromotionCount401Response),
     Status429(models::GetV1PromotionCount401Response),
     UnknownValue(serde_json::Value),
 }
@@ -408,7 +408,7 @@ pub enum PostV1BidsMinError {
 pub enum PostV1BudgetDepositError {
     Status400(models::PostV1BudgetDepositResponse400),
     Status401(models::GetV1PromotionCount401Response),
-    Status403(models::GetV1PromotionCount403Response),
+    Status403(models::GetV1PromotionCount401Response),
     Status429(models::GetV1PromotionCount401Response),
     UnknownValue(serde_json::Value),
 }
@@ -417,11 +417,11 @@ pub enum PostV1BudgetDepositError {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum PostV1CalendarPromotionsUploadError {
-    Status400(models::GetV1CalendarPromotionsNomenclatures400Response),
+    Status400(models::GetV1CalendarPromotions400Response),
     Status401(models::GetV1PromotionCount401Response),
     Status402(models::GetV1CalendarPromotions402Response),
-    Status403(models::GetV1PromotionCount403Response),
-    Status422(models::PostV1CalendarPromotionsUpload422Response),
+    Status403(models::GetV1PromotionCount401Response),
+    Status422(models::GetV1CalendarPromotions400Response),
     Status429(models::GetV1PromotionCount401Response),
     UnknownValue(serde_json::Value),
 }
@@ -479,7 +479,7 @@ pub enum PostV1NormqueryBidsError {
 pub enum PostV1NormqueryStatsError {
     Status400(models::Response400),
     Status401(models::GetV1PromotionCount401Response),
-    Status403(models::GetV1PromotionCount403Response),
+    Status403(models::GetV1PromotionCount401Response),
     Status429(models::GetV1PromotionCount401Response),
     UnknownValue(serde_json::Value),
 }
@@ -490,7 +490,7 @@ pub enum PostV1NormqueryStatsError {
 pub enum PostV1StatsError {
     Status400(models::ResponseAdvError1),
     Status401(models::GetV1PromotionCount401Response),
-    Status403(models::GetV1PromotionCount403Response),
+    Status403(models::GetV1PromotionCount401Response),
     Status429(models::GetV1PromotionCount401Response),
     UnknownValue(serde_json::Value),
 }
@@ -501,7 +501,7 @@ pub enum PostV1StatsError {
 pub enum PostV2BudgetError {
     Status400(String),
     Status401(models::GetV1PromotionCount401Response),
-    Status403(models::GetV1PromotionCount403Response),
+    Status403(models::GetV1PromotionCount401Response),
     Status429(models::GetV1PromotionCount401Response),
     UnknownValue(serde_json::Value),
 }
@@ -512,7 +512,7 @@ pub enum PostV2BudgetError {
 pub enum PostV2SeacatSaveAdError {
     Status400(String),
     Status401(models::GetV1PromotionCount401Response),
-    Status403(models::GetV1PromotionCount403Response),
+    Status403(models::GetV1PromotionCount401Response),
     Status429(models::GetV1PromotionCount401Response),
     UnknownValue(serde_json::Value),
 }
@@ -523,7 +523,7 @@ pub enum PostV2SeacatSaveAdError {
 pub enum PostV2SupplierNmsError {
     Status400(String),
     Status401(models::GetV1PromotionCount401Response),
-    Status403(models::GetV1PromotionCount403Response),
+    Status403(models::GetV1PromotionCount401Response),
     Status429(models::GetV1PromotionCount401Response),
     UnknownValue(serde_json::Value),
 }
@@ -534,7 +534,7 @@ pub enum PostV2SupplierNmsError {
 pub enum PutV0AuctionPlacementsError {
     Status400(models::Response400),
     Status401(models::GetV1PromotionCount401Response),
-    Status403(models::GetV1PromotionCount403Response),
+    Status403(models::GetV1PromotionCount401Response),
     Status429(models::GetV1PromotionCount401Response),
     UnknownValue(serde_json::Value),
 }

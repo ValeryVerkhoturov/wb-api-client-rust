@@ -45,7 +45,8 @@ pub struct GetV1FeedbackResponse200Data {
     #[serde(rename = "state", skip_serializing_if = "Option::is_none")]
     pub state: Option<String>,
     #[serde(rename = "productDetails", skip_serializing_if = "Option::is_none")]
-    pub product_details: Option<Box<models::GetV1FeedbackResponse200DataProductDetails>>,
+    pub product_details:
+        Option<Box<models::GetV1FeedbacksResponse200DataFeedbacksInnerProductDetails>>,
     /// Массив структур фотографий
     #[serde(
         rename = "photoLinks",

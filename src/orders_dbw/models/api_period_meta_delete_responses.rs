@@ -13,7 +13,7 @@ use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct ApiPeriodMetaDeleteResponses {
-    /// Уникальный ID запроса. Отображается для ответов с ошибками
+    /// ID запроса
     #[serde(rename = "requestId", skip_serializing_if = "Option::is_none")]
     pub request_id: Option<String>,
     #[serde(rename = "results", skip_serializing_if = "Option::is_none")]

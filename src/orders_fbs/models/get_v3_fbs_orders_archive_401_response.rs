@@ -12,7 +12,7 @@ use crate::orders_fbs::models;
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
-pub struct GetV3FbsSuppliesSupplyIdShippingPoints403Response {
+pub struct GetV3FbsOrdersArchive401Response {
     /// Заголовок ошибки
     #[serde(rename = "title", skip_serializing_if = "Option::is_none")]
     pub title: Option<String>,
@@ -39,9 +39,9 @@ pub struct GetV3FbsSuppliesSupplyIdShippingPoints403Response {
     pub timestamp: Option<String>,
 }
 
-impl GetV3FbsSuppliesSupplyIdShippingPoints403Response {
-    pub fn new() -> GetV3FbsSuppliesSupplyIdShippingPoints403Response {
-        GetV3FbsSuppliesSupplyIdShippingPoints403Response {
+impl GetV3FbsOrdersArchive401Response {
+    pub fn new() -> GetV3FbsOrdersArchive401Response {
+        GetV3FbsOrdersArchive401Response {
             title: None,
             detail: None,
             code: None,

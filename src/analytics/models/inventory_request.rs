@@ -20,10 +20,10 @@ pub struct InventoryRequest {
     /// ID размеров. Используется только для указанных в массиве `nmIds` артикулов
     #[serde(rename = "chrtIds", skip_serializing_if = "Option::is_none")]
     pub chrt_ids: Option<Vec<i64>>,
-    /// Количество строк в ответе
+    /// Количество элементов на одной странице (пагинация)
     #[serde(rename = "limit", skip_serializing_if = "Option::is_none")]
     pub limit: Option<i64>,
-    /// Сколько элементов пропустить. Например, для значения `10` ответ начнётся с 11 элемента
+    /// Сколько элементов пропустить. Например, для значения `10` ответ начнется с 11 элемента
     #[serde(rename = "offset", skip_serializing_if = "Option::is_none")]
     pub offset: Option<i64>,
 }

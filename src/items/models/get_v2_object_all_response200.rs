@@ -16,7 +16,7 @@ pub struct GetV2ObjectAllResponse200 {
     /// Предметы
     #[serde(rename = "data", skip_serializing_if = "Option::is_none")]
     pub data: Option<Vec<models::GetV2ObjectAllResponse200DataInner>>,
-    /// Флаг наличия ошибки
+    /// Флаг ошибки
     #[serde(rename = "error", skip_serializing_if = "Option::is_none")]
     pub error: Option<bool>,
     /// Описание ошибки
@@ -29,7 +29,7 @@ pub struct GetV2ObjectAllResponse200 {
         with = "::serde_with::rust::double_option",
         skip_serializing_if = "Option::is_none"
     )]
-    pub additional_errors: Option<Option<String>>,
+    pub additional_errors: Option<Option<serde_json::Value>>,
 }
 
 impl GetV2ObjectAllResponse200 {

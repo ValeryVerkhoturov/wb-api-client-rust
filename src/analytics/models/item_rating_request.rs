@@ -41,10 +41,10 @@ pub struct ItemRatingRequest {
     pub only_shadowed_nms: Option<bool>,
     #[serde(rename = "orderBy")]
     pub order_by: Box<models::OrderByItemRating>,
-    /// Количество товаров в ответе
+    /// Количество элементов на одной странице (пагинация)
     #[serde(rename = "limit", skip_serializing_if = "Option::is_none")]
     pub limit: Option<i64>,
-    /// Сколько элементов пропустить. Например, для значения `10` ответ начнётся с 11 элемента
+    /// Сколько элементов пропустить. Например, для значения `10` ответ начнется с 11 элемента
     #[serde(rename = "offset")]
     pub offset: i64,
 }

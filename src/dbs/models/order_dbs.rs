@@ -45,7 +45,7 @@ pub struct OrderDbs {
         skip_serializing_if = "Option::is_none"
     )]
     pub rid: Option<Option<serde_json::Value>>,
-    /// Дата создания сборочного задания
+    /// Дата и время создания
     #[serde(rename = "createdAt", skip_serializing_if = "Option::is_none")]
     pub created_at: Option<String>,
     /// Массив баркодов товара

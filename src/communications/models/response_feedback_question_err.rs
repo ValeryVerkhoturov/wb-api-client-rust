@@ -20,7 +20,7 @@ pub struct ResponseFeedbackQuestionErr {
         skip_serializing_if = "Option::is_none"
     )]
     pub data: Option<Option<serde_json::Value>>,
-    /// Есть ли ошибка
+    /// Флаг ошибки
     #[serde(rename = "error", skip_serializing_if = "Option::is_none")]
     pub error: Option<bool>,
     /// Описание ошибки
@@ -34,7 +34,7 @@ pub struct ResponseFeedbackQuestionErr {
         skip_serializing_if = "Option::is_none"
     )]
     pub additional_errors: Option<Option<Vec<String>>>,
-    ///
+    /// ID запроса
     #[serde(rename = "requestId", skip_serializing_if = "Option::is_none")]
     pub request_id: Option<String>,
 }

@@ -28,7 +28,7 @@ pub struct GetV2TagsResponse200 {
         with = "::serde_with::rust::double_option",
         skip_serializing_if = "Option::is_none"
     )]
-    pub additional_errors: Option<Option<String>>,
+    pub additional_errors: Option<Option<serde_json::Value>>,
 }
 
 impl GetV2TagsResponse200 {

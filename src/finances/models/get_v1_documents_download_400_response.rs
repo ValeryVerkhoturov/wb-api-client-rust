@@ -12,38 +12,32 @@ use crate::finances::models;
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
-pub struct PostV1SalesReportsDetailedReportId404Response {
-    /// HTTP статус-код
-    #[serde(rename = "status")]
-    pub status: i64,
+pub struct GetV1DocumentsDownload400Response {
     /// Заголовок ошибки
-    #[serde(rename = "title")]
-    pub title: String,
+    #[serde(rename = "title", skip_serializing_if = "Option::is_none")]
+    pub title: Option<String>,
+    /// HTTP статус-код
+    #[serde(rename = "status", skip_serializing_if = "Option::is_none")]
+    pub status: Option<f64>,
     /// Детали ошибки
-    #[serde(rename = "detail")]
-    pub detail: String,
+    #[serde(rename = "detail", skip_serializing_if = "Option::is_none")]
+    pub detail: Option<String>,
     /// ID запроса
-    #[serde(rename = "requestId")]
-    pub request_id: String,
+    #[serde(rename = "requestId", skip_serializing_if = "Option::is_none")]
+    pub request_id: Option<String>,
     /// ID внутреннего сервиса WB
-    #[serde(rename = "origin")]
-    pub origin: String,
+    #[serde(rename = "origin", skip_serializing_if = "Option::is_none")]
+    pub origin: Option<String>,
 }
 
-impl PostV1SalesReportsDetailedReportId404Response {
-    pub fn new(
-        status: i64,
-        title: String,
-        detail: String,
-        request_id: String,
-        origin: String,
-    ) -> PostV1SalesReportsDetailedReportId404Response {
-        PostV1SalesReportsDetailedReportId404Response {
-            status,
-            title,
-            detail,
-            request_id,
-            origin,
+impl GetV1DocumentsDownload400Response {
+    pub fn new() -> GetV1DocumentsDownload400Response {
+        GetV1DocumentsDownload400Response {
+            title: None,
+            status: None,
+            detail: None,
+            request_id: None,
+            origin: None,
         }
     }
 }

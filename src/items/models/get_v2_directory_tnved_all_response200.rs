@@ -16,10 +16,10 @@ pub struct GetV2DirectoryTnvedAllResponse200 {
     /// Данные
     #[serde(rename = "data", skip_serializing_if = "Option::is_none")]
     pub data: Option<Vec<models::GetV2DirectoryTnvedAllResponse200DataInner>>,
-    /// Флаг наличия ошибки
+    /// Флаг ошибки
     #[serde(rename = "error", skip_serializing_if = "Option::is_none")]
     pub error: Option<bool>,
-    /// Текст ошибки
+    /// Описание ошибки
     #[serde(rename = "errorText", skip_serializing_if = "Option::is_none")]
     pub error_text: Option<String>,
     /// Дополнительные ошибки
@@ -29,7 +29,7 @@ pub struct GetV2DirectoryTnvedAllResponse200 {
         with = "::serde_with::rust::double_option",
         skip_serializing_if = "Option::is_none"
     )]
-    pub additional_errors: Option<Option<String>>,
+    pub additional_errors: Option<Option<serde_json::Value>>,
 }
 
 impl GetV2DirectoryTnvedAllResponse200 {

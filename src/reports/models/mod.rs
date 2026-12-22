@@ -50,8 +50,6 @@ pub mod get_v1_supplier_orders_401_response;
 pub use self::get_v1_supplier_orders_401_response::GetV1SupplierOrders401Response;
 pub mod get_v1_supplier_orders_402_response;
 pub use self::get_v1_supplier_orders_402_response::GetV1SupplierOrders402Response;
-pub mod get_v1_supplier_orders_403_response;
-pub use self::get_v1_supplier_orders_403_response::GetV1SupplierOrders403Response;
 pub mod get_v1_warehouse_remains_tasks_task_id_download_response200_inner;
 pub use self::get_v1_warehouse_remains_tasks_task_id_download_response200_inner::GetV1WarehouseRemainsTasksTaskIdDownloadResponse200Inner;
 pub mod get_v1_warehouse_remains_tasks_task_id_download_response200_inner_warehouses_inner;
