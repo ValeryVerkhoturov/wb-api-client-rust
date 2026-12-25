@@ -28,7 +28,7 @@ pub struct PostV1MediaCampaignsStatsResponse200DataInner {
     /// Количество уникальных пользователей, увидевших рекламу
     #[serde(rename = "reach", skip_serializing_if = "Option::is_none")]
     pub reach: Option<i64>,
-    /// Затраты, ₽
+    /// Сумма затрат в рублях. Включает промо-бонусы — 1 промо-бонус равен 1₽
     #[serde(rename = "sum", skip_serializing_if = "Option::is_none")]
     pub sum: Option<String>,
     /// Валюта
