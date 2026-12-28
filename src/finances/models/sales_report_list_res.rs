@@ -32,7 +32,7 @@ pub struct SalesReportListRes {
     /// Валюта отчёта
     #[serde(rename = "currency", skip_serializing_if = "Option::is_none")]
     pub currency: Option<String>,
-    /// Тип отчёта:   - `1` — основной   - `2` — по выкупам
+    /// Тип отчёта:   - `1` — основной   - `2` — по выкупам
     #[serde(rename = "reportType", skip_serializing_if = "Option::is_none")]
     pub report_type: Option<ReportType>,
     /// Продажа
@@ -50,7 +50,7 @@ pub struct SalesReportListRes {
     /// Стоимость хранения
     #[serde(rename = "paidStorageSum", skip_serializing_if = "Option::is_none")]
     pub paid_storage_sum: Option<String>,
-    /// Стоимость операций при приёмке
+    /// Стоимость обработки товара
     #[serde(rename = "paidAcceptanceSum", skip_serializing_if = "Option::is_none")]
     pub paid_acceptance_sum: Option<String>,
     /// Прочие удержания/выплаты
@@ -68,7 +68,7 @@ pub struct SalesReportListRes {
     /// Сумма баллов, удержанных по программе лояльности
     #[serde(rename = "cashbackAmountSum", skip_serializing_if = "Option::is_none")]
     pub cashback_amount_sum: Option<String>,
-    /// Компенсация скидки по программе лояльности
+    /// В том числе Компенсация скидки по программе лояльности
     #[serde(
         rename = "cashbackDiscountSum",
         skip_serializing_if = "Option::is_none"
@@ -83,6 +83,9 @@ pub struct SalesReportListRes {
     /// Разовое изменение срока перечисления денежных средств
     #[serde(rename = "paymentSchedule", skip_serializing_if = "Option::is_none")]
     pub payment_schedule: Option<String>,
+    /// Удержание Агентского НДС
+    #[serde(rename = "agencyVatSum", skip_serializing_if = "Option::is_none")]
+    pub agency_vat_sum: Option<String>,
     /// Итого к оплате
     #[serde(rename = "bankPaymentSum", skip_serializing_if = "Option::is_none")]
     pub bank_payment_sum: Option<String>,
@@ -112,11 +115,12 @@ impl SalesReportListRes {
             cashback_discount_sum: None,
             cashback_commission_change_sum: None,
             payment_schedule: None,
+            agency_vat_sum: None,
             bank_payment_sum: None,
         }
     }
 }
-/// Тип отчёта:   - `1` — основной   - `2` — по выкупам
+/// Тип отчёта:   - `1` — основной   - `2` — по выкупам
 #[derive(Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize)]
 pub enum ReportType {
     #[serde(rename = "1")]

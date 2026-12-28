@@ -221,7 +221,7 @@ pub struct SalesReportsDetailedRes {
     /// Удержания
     #[serde(rename = "deduction", skip_serializing_if = "Option::is_none")]
     pub deduction: Option<String>,
-    /// Операции на приёмке
+    /// Операции при приёмке
     #[serde(rename = "paidAcceptance", skip_serializing_if = "Option::is_none")]
     pub paid_acceptance: Option<String>,
     /// ID сборочного задания
@@ -302,9 +302,6 @@ pub struct SalesReportsDetailedRes {
         skip_serializing_if = "Option::is_none"
     )]
     pub sale_price_affiliated_discount_prc: Option<f64>,
-    /// Удержание Агентского НДС, %. Только для продавцов из Кыргызстана
-    #[serde(rename = "agencyVat", skip_serializing_if = "Option::is_none")]
-    pub agency_vat: Option<f64>,
     /// Оптовая скидка для бизнеса, %
     #[serde(
         rename = "salePriceWholesaleDiscountPrc",
@@ -338,6 +335,9 @@ pub struct SalesReportsDetailedRes {
     /// Дата УПД или УКД
     #[serde(rename = "utdUcdDate", skip_serializing_if = "Option::is_none")]
     pub utd_ucd_date: Option<String>,
+    /// Удержание Агентского НДС
+    #[serde(rename = "agencyVatAmount", skip_serializing_if = "Option::is_none")]
+    pub agency_vat_amount: Option<String>,
     /// ID корзины заказа — транзакции. Заказы в одной корзине покупателя будут иметь одинаковый `orderUid`
     #[serde(rename = "orderUid", skip_serializing_if = "Option::is_none")]
     pub order_uid: Option<String>,
@@ -436,7 +436,6 @@ impl SalesReportsDetailedRes {
             sale_price_promocode_discount_prc: None,
             article_substitution: None,
             sale_price_affiliated_discount_prc: None,
-            agency_vat: None,
             sale_price_wholesale_discount_prc: None,
             b2b_customer_tin: None,
             paid_with_social_certificate: None,
@@ -444,6 +443,7 @@ impl SalesReportsDetailedRes {
             buyer_tax_registration_reason_code: None,
             utd_ucd_number: None,
             utd_ucd_date: None,
+            agency_vat_amount: None,
             order_uid: None,
             srid: None,
         }
